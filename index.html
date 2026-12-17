@@ -104,8 +104,8 @@
     .button:hover{border-color:#febd1199;background:#19242f;box-shadow:0 0 0 1px #febd1126,0 8px 24px #febd111f;transform:translateY(-1px)}
     .button:active{transform:translateY(0) scale(.98)}
     .button.primary{border-color:transparent;background:linear-gradient(135deg,#ffd45c,var(--gold) 55%,#f2aa00);color:#201603;box-shadow:0 6px 26px #febd1140}
-    .button.primary:hover{box-shadow:0 10px 34px #febd1166}
-    .button.primary::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff90 50%,transparent 65%);transform:translateX(-120%);animation:sweep 5s ease-in-out 1.5s infinite;pointer-events:none}
+    .button.primary:enabled:hover{box-shadow:0 10px 34px #febd1166}
+    .button.primary:not(:disabled)::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff90 50%,transparent 65%);transform:translateX(-120%);animation:sweep 5s ease-in-out 1.5s infinite;pointer-events:none}
     @keyframes sweep{70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
     .button:disabled,.button[aria-disabled=true]{opacity:.5;cursor:default;transform:none;box-shadow:none;border-color:#33425a}
 
@@ -188,9 +188,9 @@
             <p id="viewer-sender" class="muted"><span data-copy="from"></span> <bdi id="viewer-name"></bdi></p>
           </div>
           <div class="actions">
-            <button id="copy" class="button primary" type="button" data-copy="copy"></button>
+            <button id="copy" class="button primary" type="button" data-copy="copy" disabled></button>
             <button id="create" class="button primary" type="button" data-copy="create" hidden></button>
-            <button id="download" class="button" type="button" data-copy="download"></button>
+            <button id="download" class="button" type="button" data-copy="download" disabled></button>
           </div>
           <div id="manual" hidden><label for="manual-url" data-copy="manual"></label><input id="manual-url" dir="ltr" readonly></div>
         </div>
@@ -205,7 +205,7 @@
       en: {
         pageTitle: '21 Rays — Kurdistan Flag Day Card', language: 'Language', occasion: 'December 17 · Kurdistan Flag Day',
         title: '21 Rays', subtitle: 'Kurdistan Flag Day Card', intro: 'Light the sun. Share a little gold.',
-        flagHeading: 'Light the sun', date: 'December 17', flagHelp: 'Hover, tap, or drag across the rays. With a keyboard, use Tab, then Enter or Space.',
+        flagHeading: 'Light the sun', date: 'December 17', flagHelp: 'Hover, tap, or drag across the rays. With a keyboard, use Tab, then Enter or Space. Light all 21 to share or download.',
         lightNext: 'Light Next Ray', lightAll: 'Light All 21 Rays', rays: n => `${n} / 21 Rays Lit`, ray: n => `Ray ${n} of 21`,
         creator: 'Make it yours', viewer: 'A card for you', nameLabel: 'Your Name', namePlaceholder: 'Hardi',
         messageLabel: 'Short Flag Day Message', messagePlaceholder: 'Write a wish for Flag Day…', count: n => `${n} / 120 characters`,
@@ -220,7 +220,7 @@
       ckb: {
         pageTitle: '٢١ تیشک — کارتی ڕۆژی ئاڵای کوردستان', language: 'زمان', occasion: '١٧ی کانوونی یەکەم · ڕۆژی ئاڵای کوردستان',
         title: '٢١ تیشک', subtitle: 'کارتی ڕۆژی ئاڵای کوردستان', intro: 'خۆرەکە ڕووناک بکەوە و تیشکێک ببەخشە.',
-        flagHeading: 'خۆرەکە ڕووناک بکەوە', date: '١٧ی کانوونی یەکەم', flagHelp: 'نیشاندەر یان پەنجە بەسەر تیشکەکاندا بگێڕە، یان لێیان بدە. لە تەختەکلیلدا Tab و پاشان Enter یان Space بەکاربهێنە.',
+        flagHeading: 'خۆرەکە ڕووناک بکەوە', date: '١٧ی کانوونی یەکەم', flagHelp: 'نیشاندەر یان پەنجە بەسەر تیشکەکاندا بگێڕە، یان لێیان بدە. لە تەختەکلیلدا Tab و پاشان Enter یان Space بەکاربهێنە. بۆ هاوبەشکردن یان دابەزاندن، هەموو ٢١ تیشکەکە ڕووناک بکەوە.',
         lightNext: 'تیشکی دواتر ڕووناک بکەوە', lightAll: 'هەموو ٢١ تیشکەکە ڕووناک بکەوە', rays: n => `${digits(n)} لە ٢١ تیشک ڕووناکە`, ray: n => `تیشکی ${digits(n)} لە ٢١`,
         creator: 'کارتەکەت دروست بکە', viewer: 'کارتێک بۆ تۆ', nameLabel: 'ناوت', namePlaceholder: 'هەردی',
         messageLabel: 'پەیامێکی کورتی ڕۆژی ئاڵا', messagePlaceholder: 'ئاواتێک بۆ ڕۆژی ئاڵا بنووسە…', count: n => `${digits(n)} لە ١٢٠ پیت`,
@@ -294,10 +294,12 @@
     function renderProgress() {
       $('progress-text').textContent = copy[lang].rays(lit);
       $('progress').value = lit;
-      for (const id of ['light-next', 'light-all']) $(id).setAttribute('aria-disabled', String(lit === rays.length));
+      const complete = lit === rays.length;
+      for (const id of ['light-next', 'light-all']) $(id).setAttribute('aria-disabled', String(complete));
+      $('copy').disabled = $('download').disabled = !complete;
       // Sun halo brightens with each lit ray; `done` plays the one-time shockwave.
       $('flag-frame').style.setProperty('--lit', lit / rays.length);
-      $('flag-frame').classList.toggle('done', lit === rays.length);
+      $('flag-frame').classList.toggle('done', complete);
     }
 
     function renderCount() {
@@ -511,7 +513,7 @@
     }
 
     $('copy').addEventListener('click', async () => {
-      if (copying || composing.size) return;
+      if (lit !== rays.length || viewer || copying || composing.size) return;
       copying = true;
       const button = $('copy');
       const input = $('manual-url');
@@ -528,7 +530,7 @@
             // Clipboard permission can be denied even in a secure context.
           }
         }
-        if (link !== shareURL()) return;
+        if (lit !== rays.length || link !== shareURL()) return;
         if (!copied) {
           $('manual').hidden = false;
           input.value = link;
@@ -718,13 +720,14 @@
     }
 
     $('download').addEventListener('click', async () => {
-      if (exporting || composing.size) return;
+      if (lit !== rays.length || exporting || composing.size) return;
       exporting = true;
       const button = $('download');
       button.setAttribute('aria-disabled', 'true');
       button.setAttribute('aria-busy', 'true');
       button.textContent = copy[lang].exporting;
       notify('');
+      const wasViewer = viewer;
       try {
         const language = lang;
         const card = cardData();
@@ -736,6 +739,7 @@
         await waitForFonts(`${card.name} ${card.msg} ${copy[language].occasion} ${copy[language].empty} Kurdistan Flag Day`);
         paintCard(ctx, card, language);
         const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        if (lit !== rays.length || viewer !== wasViewer) return;
         if (!blob) throw new Error('PNG unavailable');
         const url = URL.createObjectURL(blob);
         const anchor = document.createElement('a');
