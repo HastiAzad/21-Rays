@@ -115,6 +115,8 @@
     input,textarea{display:block;width:100%;padding:.65rem .75rem;border:1px solid #2f3c4d;border-radius:.6rem;background:#0a1018;color:var(--ink);margin-block-start:.3rem;transition:border-color .2s,box-shadow .2s}
     input:focus-visible,textarea:focus-visible{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px #febd112e,0 0 20px #febd111a}
     input::placeholder,textarea::placeholder{color:#8d9bab}
+    :root[dir=rtl] #creator :is(input,textarea):placeholder-shown{text-align:right}
+    :root[dir=ltr] #creator :is(input,textarea):placeholder-shown{text-align:left}
     textarea{min-height:5.4rem;resize:vertical}
     .count{font:700 .76rem/1.6 var(--mono);transition:color .2s}
     .count.full{color:var(--gold)}
@@ -708,11 +710,11 @@
         }
         y += 16;
       });
-      ctx.direction = 'ltr';
+      ctx.direction = rtl ? 'rtl' : 'ltr';
       ctx.textAlign = 'center';
       ctx.fillStyle = '#b7c3d0';
-      ctx.font = '700 18px "JetBrains Mono", "Plus Jakarta Sans", monospace';
-      ctx.fillText('Kurdistan Flag Day • December 17', 600, 561);
+      ctx.font = rtl ? `700 18px ${font}` : '700 18px "JetBrains Mono", "Plus Jakarta Sans", monospace';
+      ctx.fillText(rtl ? `ڕۆژی ئاڵای کوردستان • ${text.date}` : 'Kurdistan Flag Day • December 17', 600, 561);
     }
 
     $('download').addEventListener('click', async () => {
