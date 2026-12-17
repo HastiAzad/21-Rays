@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="ckb" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,91 +11,153 @@
   <title>21 Rays — Kurdistan Flag Day Card</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
-    :root{color-scheme:dark;--bg:#0b0f14;--card:#151d27;--line:#344252;--ink:#f6f4ef;--muted:#b7c3d0;--gold:#febd11;--font:'Plus Jakarta Sans','Vazirmatn',system-ui,sans-serif}
-    :root[dir=rtl]{--font:'Vazirmatn','Plus Jakarta Sans',system-ui,sans-serif}
+    /* ---------- Tokens ---------- */
+    :root{color-scheme:dark;--bg:#0b0f14;--line:#2a3646;--ink:#f6f4ef;--muted:#b7c3d0;--gold:#febd11;--red:#ed2024;--green:#278e43;
+      --glass:linear-gradient(150deg,#19232fe0,#0d131bf2);--edge:linear-gradient(135deg,#febd1199,#ed202455 30%,#ffffff1f 55%,#278e4366 80%,#febd1166);
+      --font:'Plus Jakarta Sans','Vazirmatn',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--ease:cubic-bezier(.2,.8,.2,1)}
+    /* Sorani never uses the Latin mono face. */
+    :root[dir=rtl]{--font:'Vazirmatn','Plus Jakarta Sans',system-ui,sans-serif;--mono:'Vazirmatn',system-ui,sans-serif}
     *,*::before,*::after{box-sizing:border-box}
     [hidden]{display:none!important}
-    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 48% 0%,#222535 0%,transparent 37rem),var(--bg);color:var(--ink);font:500 1rem/1.6 var(--font)}
+    body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:500 1rem/1.6 var(--font);overflow-x:hidden}
     button,input,textarea{font:inherit}
     button{min-height:44px;cursor:pointer;color:inherit}
     :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+    /* ---------- Backdrop: aurora, drifting grid, rising particles (transform/opacity only) ---------- */
+    body::before,body::after,.fx{content:'';position:fixed;pointer-events:none}
+    body::after{inset:-20%;z-index:-3;background:radial-gradient(36% 30% at 18% 12%,#ed20242e,transparent 70%),radial-gradient(34% 30% at 86% 22%,#278e432e,transparent 70%),radial-gradient(30% 24% at 50% 4%,#febd1124,transparent 70%),radial-gradient(40% 30% at 55% 96%,#ffffff0c,transparent 70%);animation:aurora 20s ease-in-out infinite alternate}
+    body::before{inset:-64px;z-index:-2;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 28%,#000 15%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 28%,#000 15%,transparent 72%);animation:grid 14s linear infinite}
+    .fx{inset:0 0 -160px;z-index:-1;opacity:.55;background-image:radial-gradient(circle,#febd1170 1px,transparent 1.6px),radial-gradient(circle,#ffffff38 1px,transparent 1.6px);background-size:160px 160px,110px 80px;background-position:0 0,40px 30px;animation:rise 26s linear infinite}
+    @keyframes aurora{to{transform:translate3d(4%,3%,0) scale(1.08)}}
+    @keyframes grid{to{transform:translate3d(64px,64px,0)}}
+    @keyframes rise{to{transform:translate3d(0,-160px,0)}}
+    /* Pause ambient motion while the tab is hidden (class set in script). */
+    .paused,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+
+    /* ---------- Layout & type ---------- */
     .shell{width:min(100% - 2rem,68rem);margin-inline:auto}
     header{display:flex;justify-content:flex-end;direction:ltr;padding-block:1.15rem}
-    .languages{display:flex;gap:.2rem;padding:.2rem;border:1px solid var(--line);border-radius:999px;background:#101720}
-    .languages button{min-width:5rem;padding:.25rem .65rem;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:.83rem;font-weight:800}
+    .languages{display:flex;gap:.2rem;padding:.2rem;border:1px solid transparent;border-radius:999px;background:linear-gradient(#0e151ff0,#0e151ff0) padding-box,var(--edge) border-box;box-shadow:0 8px 24px #0006}
+    .languages button{min-width:5rem;padding:.25rem .65rem;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:.83rem;font-weight:800;transition:color .2s,background-color .2s,box-shadow .2s}
+    .languages button:hover{color:var(--ink)}
     .languages [lang=ckb]{font-family:'Vazirmatn',system-ui,sans-serif}
-    .languages [aria-pressed=true]{background:var(--gold);color:#1b1405}
-    main{padding-block:.5rem 3rem}
-    .hero{text-align:center;margin-block:0 1.6rem}
-    .kicker{margin:0;color:var(--gold);font-size:.8rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    .languages [aria-pressed=true]{background:var(--gold);color:#1b1405;box-shadow:0 0 18px #febd1166}
+    main{padding-block:.5rem 4rem}
+    .hero{text-align:center;margin-block:0 1.8rem}
+    .kicker{display:inline-flex;align-items:center;gap:.55rem;margin:0;padding:.3rem .8rem;border:1px solid #febd1140;border-radius:999px;background:#febd110d;color:var(--gold);font:700 .74rem/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+    .kicker::before{content:'';width:.45rem;height:.45rem;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:blink 2.4s ease-in-out infinite}
+    @keyframes blink{50%{opacity:.25}}
     h1,h2,p{margin:0}
-    h1{margin-block:.22rem .4rem;font-size:clamp(2.45rem,8vw,4.8rem);font-weight:800;line-height:1.12;letter-spacing:-.055em;text-wrap:balance}
+    h1{margin-block:.6rem .35rem;font-size:clamp(2.6rem,9vw,5.2rem);font-weight:800;line-height:1.08;letter-spacing:-.055em;text-wrap:balance}
+    @supports ((-webkit-background-clip:text) or (background-clip:text)){
+      h1{background:linear-gradient(100deg,#fff 30%,#ffe08a 55%,#fff 80%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px #febd1133)}
+    }
     [dir=rtl] .kicker,[dir=rtl] h1{letter-spacing:normal}
     .hero h2{font-size:clamp(1rem,3vw,1.4rem)}
     .hero .muted{margin-block-start:.4rem}
     .muted{color:var(--muted)}
-    .layout{display:grid;gap:1rem;align-items:start}
-    .panel{min-width:0;padding:clamp(1rem,3vw,1.55rem);border:1px solid var(--line);border-radius:1.25rem;background:linear-gradient(140deg,#1c2633e8,#121923f5);box-shadow:0 20px 48px #0005}
+    .layout{display:grid;gap:1.1rem;align-items:start}
+
+    /* ---------- Staggered entrance (backwards fill: no lingering transform after it ends) ---------- */
+    .enter{animation:enter .8s var(--ease) backwards;animation-delay:calc(var(--i,0) * 90ms)}
+    @keyframes enter{from{opacity:0;transform:translate3d(0,18px,0)}}
+
+    /* ---------- Glass HUD panels: gradient border, corner brackets, travelling edge shimmer ---------- */
+    .panel{position:relative;min-width:0;padding:clamp(1.1rem,3vw,1.6rem);border:1px solid transparent;border-radius:1.25rem;background:var(--glass) padding-box,var(--edge) border-box;box-shadow:0 24px 60px #0008,inset 0 1px #ffffff12}
+    .panel::before,.flag-frame{--c:#febd11b3;background:linear-gradient(var(--c),var(--c)) 0 0/16px 2px,linear-gradient(var(--c),var(--c)) 0 0/2px 16px,linear-gradient(var(--c),var(--c)) 100% 0/16px 2px,linear-gradient(var(--c),var(--c)) 100% 0/2px 16px,linear-gradient(var(--c),var(--c)) 0 100%/16px 2px,linear-gradient(var(--c),var(--c)) 0 100%/2px 16px,linear-gradient(var(--c),var(--c)) 100% 100%/16px 2px,linear-gradient(var(--c),var(--c)) 100% 100%/2px 16px;background-repeat:no-repeat}
+    .panel::before{content:'';position:absolute;inset:-7px;pointer-events:none}
+    .panel::after{content:'';position:absolute;top:-1px;left:8%;width:30%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;pointer-events:none;animation:scan 6s var(--ease) infinite}
+    .panel+.panel::after{animation-delay:3s}
+    @keyframes scan{10%{opacity:1}60%{opacity:1;transform:translate3d(240%,0,0)}70%,100%{opacity:0;transform:translate3d(240%,0,0)}}
     .panel h2{font-size:1.3rem;line-height:1.4}
     .flag-header,.field-header,.progress-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.35rem .7rem}
-    .date{color:var(--gold);font-size:.83rem;font-weight:800}
-    .flag-frame{position:relative;width:min(100%,28rem);margin:1.15rem auto;isolation:isolate}
-    #flag{display:block;width:100%;height:auto;border-radius:.75rem;box-shadow:0 10px 24px #0006;touch-action:pinch-zoom;user-select:none}
-    #flag [role=button]{fill-opacity:.35;cursor:pointer;pointer-events:visibleFill;transition:fill-opacity .16s ease}
-    #flag [aria-pressed=true]{fill-opacity:1;filter:drop-shadow(0 0 2px #febd11a0)}
+    .date{padding:.1rem .55rem;border:1px solid #febd1140;border-radius:.4rem;color:var(--gold);font:700 .76rem/1.6 var(--mono);letter-spacing:.06em}
+
+    /* ---------- Flag stage: breathing sun halo (brightens as rays light), completion shockwave ---------- */
+    .flag-frame{--c:#febd1180;--lit:0;position:relative;width:min(100%,28rem);margin:1.2rem auto;padding:.6rem;isolation:isolate}
+    .flag-frame::before{content:'';position:absolute;inset:-16%;z-index:-1;background:radial-gradient(closest-side,#febd1155,#febd1112 60%,transparent);opacity:calc(.2 + var(--lit) * .8);transition:opacity .5s var(--ease);animation:breathe 4s ease-in-out infinite;pointer-events:none}
+    @keyframes breathe{50%{transform:scale(1.06)}}
+    .flag-frame::after{content:'';position:absolute;left:50%;top:50%;width:40%;aspect-ratio:1;margin:-20% 0 0 -20%;border:2px solid var(--gold);border-radius:50%;box-shadow:0 0 24px var(--gold),inset 0 0 24px #febd1166;opacity:0;z-index:2;pointer-events:none}
+    .flag-frame.done::after{animation:shock 1.2s var(--ease)}
+    @keyframes shock{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(3)}}
+    #flag{display:block;width:100%;height:auto;border-radius:.6rem;box-shadow:0 14px 34px #0009,0 0 0 1px #ffffff14;touch-action:pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+    #flag [role=button]{fill-opacity:.35;cursor:pointer;pointer-events:visibleFill;transition:fill-opacity .4s var(--ease)}
+    #flag [aria-pressed=true]{fill-opacity:1;filter:drop-shadow(0 0 2.5px #febd11c0)}
     #flag [role=button]:focus-visible{outline:none;stroke:#0b0f14;stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-    #flag.pulse{animation:pulse .85s ease-out}
-    @keyframes pulse{46%{box-shadow:0 0 38px #febd1188}}
-    #confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-    .hint,.count{font-size:.83rem}
-    #progress-text{color:var(--gold);font-weight:800}
-    progress{display:block;width:100%;height:.45rem;margin-block:.65rem .8rem;appearance:none;border:0;border-radius:1rem;overflow:hidden;background:#354050;color:var(--gold)}
-    progress::-webkit-progress-bar{background:#354050}
-    progress::-webkit-progress-value{background:var(--gold)}
-    progress::-moz-progress-bar{background:var(--gold)}
-    .button{padding:.55rem .85rem;border:1px solid #4b5b70;border-radius:.65rem;background:#202c3a;font-weight:800;font-size:.85rem;transition:background .16s ease,border-color .16s ease}
-    .button:hover{background:#2a394c;border-color:#71829a}
-    .button.primary{background:var(--gold);border-color:var(--gold);color:#201603}
-    .button.primary:hover{background:#ffd052}
-    .button:disabled,.button[aria-disabled=true]{opacity:.64;cursor:default}
+    #confetti{position:absolute;inset:-12%;width:124%;height:124%;pointer-events:none;z-index:3}
+    .hint{font-size:.83rem}
+
+    /* ---------- Readout ---------- */
+    #progress-text{color:var(--gold);font:700 .95rem/1.4 var(--mono);letter-spacing:.03em;text-shadow:0 0 14px #febd1199}
+    .flag-frame.done~.progress-row #progress-text{animation:flash 1.2s ease-out}
+    @keyframes flash{30%{opacity:.4}}
+    progress{display:block;width:100%;height:.4rem;margin-block:.75rem .2rem;appearance:none;border:0;border-radius:1rem;overflow:hidden;background:#1b2531;color:var(--gold);box-shadow:inset 0 0 0 1px #ffffff0d}
+    progress::-webkit-progress-bar{background:#1b2531}
+    progress::-webkit-progress-value{background:linear-gradient(90deg,#febd1155,var(--gold));box-shadow:0 0 12px var(--gold);transition:width .4s var(--ease)}
+    progress::-moz-progress-bar{background:linear-gradient(90deg,#febd1155,var(--gold))}
+
+    /* ---------- Buttons ---------- */
+    .button{position:relative;overflow:hidden;padding:.55rem .9rem;border:1px solid #33425a;border-radius:.65rem;background:#141d28;font-weight:800;font-size:.85rem;transition:transform .2s var(--ease),border-color .2s,box-shadow .2s,background-color .2s}
+    .button:hover{border-color:#febd1199;background:#19242f;box-shadow:0 0 0 1px #febd1126,0 8px 24px #febd111f;transform:translateY(-1px)}
+    .button:active{transform:translateY(0) scale(.98)}
+    .button.primary{border-color:transparent;background:linear-gradient(135deg,#ffd45c,var(--gold) 55%,#f2aa00);color:#201603;box-shadow:0 6px 26px #febd1140}
+    .button.primary:hover{box-shadow:0 10px 34px #febd1166}
+    .button.primary::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff90 50%,transparent 65%);transform:translateX(-120%);animation:sweep 5s ease-in-out 1.5s infinite;pointer-events:none}
+    @keyframes sweep{70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+    .button:disabled,.button[aria-disabled=true]{opacity:.5;cursor:default;transform:none;box-shadow:none;border-color:#33425a}
+
+    /* ---------- Form ---------- */
     .gap{display:grid;gap:.9rem}
     label,.field-title{display:block;font-weight:800;font-size:.9rem}
-    input,textarea{display:block;width:100%;padding:.65rem .75rem;border:1px solid #536176;border-radius:.6rem;background:#0e151f;color:var(--ink);margin-block-start:.3rem}
-    input::placeholder,textarea::placeholder{color:#9caab9}
+    input,textarea{display:block;width:100%;padding:.65rem .75rem;border:1px solid #2f3c4d;border-radius:.6rem;background:#0a1018;color:var(--ink);margin-block-start:.3rem;transition:border-color .2s,box-shadow .2s}
+    input:focus-visible,textarea:focus-visible{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px #febd112e,0 0 20px #febd111a}
+    input::placeholder,textarea::placeholder{color:#8d9bab}
     textarea{min-height:5.4rem;resize:vertical}
+    .count{font:700 .76rem/1.6 var(--mono);transition:color .2s}
+    .count.full{color:var(--gold)}
     .presets,.actions{display:flex;flex-wrap:wrap;gap:.5rem}
     .presets{margin-block-start:.4rem}
-    .presets button{max-width:100%;text-align:start;overflow-wrap:anywhere;font-size:.79rem}
-    #greeting{border-inline-start:2px solid var(--gold);padding-inline-start:.8rem;min-width:0}
+    .presets button{max-width:100%;border-radius:999px;text-align:start;overflow-wrap:anywhere;font-size:.79rem}
+    #greeting{position:relative;border-inline-start:2px solid var(--gold);padding-inline-start:.9rem;min-width:0;box-shadow:inset 2px 0 18px -10px var(--gold)}
+    [dir=rtl] #greeting{box-shadow:inset -2px 0 18px -10px var(--gold)}
     #greeting p{white-space:pre-wrap;overflow-wrap:anywhere}
-    #viewer-message{font-size:1.2rem;font-weight:700}
-    #toast:not(:empty){margin-block-start:.8rem;padding:.65rem .8rem;border:1px solid var(--line);border-radius:.6rem;background:#0e151f;color:var(--ink);font-size:.86rem}
-    #toast:empty{margin:0}
-    @media(min-width:53rem){.layout{grid-template-columns:1.06fr 1fr}.hero{margin-block-end:2rem}header{padding-block:1.35rem}}
+    #viewer-message{font-size:clamp(1.2rem,3.4vw,1.5rem);font-weight:700;line-height:1.45}
+
+    /* ---------- Toast: floating pill ---------- */
+    #toast{position:fixed;inset-inline:0;bottom:max(1rem,env(safe-area-inset-bottom));z-index:10;width:fit-content;max-width:calc(100% - 2rem);margin:0 auto}
+    #toast:not(:empty){display:flex;align-items:center;gap:.6rem;padding:.65rem 1rem;border:1px solid #febd1166;border-radius:1rem;background:#0d131bf2;color:var(--ink);font-size:.88rem;font-weight:700;box-shadow:0 14px 40px #000b,0 0 26px #febd1126;animation:toast .45s var(--ease)}
+    #toast:not(:empty)::before{content:'';flex:none;width:.5rem;height:.5rem;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+    #toast[data-tone=error]{border-color:#ed202488}
+    #toast[data-tone=error]::before{background:var(--red);box-shadow:0 0 10px var(--red)}
+    @keyframes toast{from{opacity:0;transform:translate3d(0,16px,0) scale(.96)}}
+
+    @media(min-width:53rem){.layout{grid-template-columns:1.06fr 1fr}.hero{margin-block-end:2.4rem}header{padding-block:1.35rem}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
   </style>
 </head>
 <body>
-  <header class="shell">
+  <div class="fx" aria-hidden="true"></div>
+  <header class="shell enter">
     <div class="languages" role="group" data-label="language">
-      <button type="button" lang="ckb" dir="rtl" data-lang="ckb" aria-pressed="false">کوردی</button>
-      <button type="button" lang="en" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" lang="ckb" dir="rtl" data-lang="ckb" aria-pressed="true">کوردی</button>
+      <button type="button" lang="en" data-lang="en" aria-pressed="false">English</button>
     </div>
   </header>
   <main class="shell">
     <div class="hero">
-      <p class="kicker" data-copy="occasion"></p>
-      <h1 data-copy="title"></h1>
-      <h2 data-copy="subtitle"></h2>
-      <p class="muted" data-copy="intro"></p>
+      <p class="kicker enter" style="--i:1" data-copy="occasion"></p>
+      <h1 class="enter" style="--i:2" data-copy="title"></h1>
+      <h2 class="enter" style="--i:3" data-copy="subtitle"></h2>
+      <p class="muted enter" style="--i:4" data-copy="intro"></p>
     </div>
     <div class="layout">
-      <section class="panel" aria-labelledby="flag-heading">
+      <section class="panel enter" style="--i:5" aria-labelledby="flag-heading">
         <div class="flag-header"><h2 id="flag-heading" data-copy="flagHeading"></h2><span class="date" data-copy="date"></span></div>
         <p class="muted hint" id="flag-help" data-copy="flagHelp"></p>
-        <div class="flag-frame">
+        <div class="flag-frame" id="flag-frame">
           <svg id="flag" viewBox="0 0 300 200" width="300" height="200" role="group" aria-labelledby="flag-heading" aria-describedby="flag-help" xmlns="http://www.w3.org/2000/svg"></svg>
           <canvas id="confetti" aria-hidden="true" hidden></canvas>
         </div>
@@ -108,7 +170,7 @@
         </div>
         <progress id="progress" value="0" max="21" aria-labelledby="progress-text"></progress>
       </section>
-      <section class="panel" aria-labelledby="card-heading">
+      <section class="panel enter" style="--i:6" aria-labelledby="card-heading">
         <div class="gap">
           <h2 id="card-heading"></h2>
           <form id="creator" class="gap">
@@ -176,7 +238,7 @@
     const flag = $('flag');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const initialParams = new URL(location.href).searchParams;
-    let lang = initialParams.get('lang') === 'ckb' ? 'ckb' : 'en';
+    let lang = initialParams.get('lang') === 'en' ? 'en' : 'ckb';
     let viewer = initialParams.has('from') || initialParams.has('msg');
     let received = { name: limit(initialParams.get('from') ?? '', 60), msg: limit(initialParams.get('msg') ?? '', 120) };
     let status = '';
@@ -231,14 +293,20 @@
       $('progress-text').textContent = copy[lang].rays(lit);
       $('progress').value = lit;
       for (const id of ['light-next', 'light-all']) $(id).setAttribute('aria-disabled', String(lit === rays.length));
+      // Sun halo brightens with each lit ray; `done` plays the one-time shockwave.
+      $('flag-frame').style.setProperty('--lit', lit / rays.length);
+      $('flag-frame').classList.toggle('done', lit === rays.length);
     }
 
     function renderCount() {
-      $('count').textContent = copy[lang].count(Array.from(message.value).length);
+      const length = Array.from(message.value).length;
+      $('count').textContent = copy[lang].count(length);
+      $('count').classList.toggle('full', length >= 120);
     }
 
     function renderStatus() {
       $('toast').textContent = status ? copy[lang][status] : '';
+      $('toast').dataset.tone = /Error$|manualNotice|copyRetry/.test(status) ? 'error' : '';
     }
 
     function notify(key) {
@@ -305,10 +373,7 @@
       }
       if (!changed) return;
       renderProgress();
-      if (lit === rays.length && !reduced.matches) {
-        flag.classList.add('pulse');
-        celebrate();
-      }
+      if (lit === rays.length && !reduced.matches) celebrate();
     }
 
     function lightAt(target) {
@@ -361,34 +426,42 @@
       const canvas = $('confetti');
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
-      const bounds = flag.getBoundingClientRect();
+      canvas.hidden = false;
+      const bounds = canvas.getBoundingClientRect();
       const scale = Math.min(devicePixelRatio || 1, 2);
       canvas.width = Math.max(1, Math.round(bounds.width * scale));
       canvas.height = Math.max(1, Math.round(bounds.height * scale));
-      ctx.scale(scale, scale);
-      const particles = Array.from({ length: 52 }, (_, index) => ({
-        x: (Math.random() - .5) * bounds.width * .95,
-        y: -35 - Math.random() * bounds.height * .67,
-        spin: (Math.random() - .5) * 10,
-        color: colors[index % colors.length]
-      }));
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      const size = Math.min(bounds.width, bounds.height);
+      // Radial burst from the sun in flag colours, weighted toward gold.
+      const palette = [...colors, colors[3], colors[3]];
+      const particles = Array.from({ length: 96 }, (_, index) => {
+        const angle = Math.random() * 2 * Math.PI;
+        const speed = size * (.3 + Math.random() * .5);
+        return {
+          vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - size * .2,
+          spin: (Math.random() - .5) * 16, round: index % 3 === 0,
+          color: palette[index % palette.length]
+        };
+      });
       const start = performance.now();
       function frame(now) {
-        const time = Math.max(0, (now - start) / 950);
+        const time = Math.max(0, (now - start) / 1600);
         if (time >= 1 || reduced.matches) return stopConfetti();
+        const travel = 1 - (1 - time) ** 3;
         ctx.clearRect(0, 0, bounds.width, bounds.height);
-        ctx.globalAlpha = .78 * (1 - time);
+        ctx.globalAlpha = Math.min(1, (1 - time) * 1.8) * .9;
         for (const particle of particles) {
           ctx.save();
-          ctx.translate(bounds.width / 2 + particle.x * time, bounds.height / 2 + particle.y * time + bounds.height * .9 * time * time);
+          ctx.translate(bounds.width / 2 + particle.vx * travel, bounds.height / 2 + particle.vy * travel + size * .5 * time * time);
           ctx.rotate(particle.spin * time);
           ctx.fillStyle = particle.color;
-          ctx.fillRect(-2, -2, 4, 6);
+          if (particle.round) { ctx.beginPath(); ctx.arc(0, 0, 2.2, 0, 2 * Math.PI); ctx.fill(); }
+          else ctx.fillRect(-2, -3, 4, 7);
           ctx.restore();
         }
         confettiFrame = requestAnimationFrame(frame);
       }
-      canvas.hidden = false;
       confettiFrame = requestAnimationFrame(frame);
     }
 
@@ -398,14 +471,21 @@
     }
 
     for (const [input, maximum] of [[nameInput, 60], [message, 120]]) {
+      let accepted = input.value;
       const clamp = () => {
-        const value = limit(input.value, maximum);
-        if (input.value !== value) {
-          const start = input.selectionStart;
-          const end = input.selectionEnd;
-          input.value = value;
-          input.setSelectionRange(start, end);
+        const value = input.value;
+        if (Array.from(value).length > maximum) {
+          // Trim only the newly inserted text so over-limit typing/pasting never deletes existing text.
+          let head = 0, tail = 0;
+          while (head < accepted.length && value[head] === accepted[head]) head++;
+          while (tail < accepted.length - head && value[value.length - 1 - tail] === accepted[accepted.length - 1 - tail]) tail++;
+          const before = value.slice(0, head), after = value.slice(value.length - tail);
+          const room = Math.max(0, maximum - Array.from(before + after).length);
+          const kept = before + limit(value.slice(head, value.length - tail), room);
+          input.value = limit(kept + after, maximum);
+          input.setSelectionRange(kept.length, kept.length);
         }
+        accepted = input.value;
         authoredChange();
         if (input === message) renderCount();
       };
@@ -474,7 +554,6 @@
       received = { name: '', msg: '' };
       $('creator').reset();
       rays.forEach(ray => ray.setAttribute('aria-pressed', 'false'));
-      flag.classList.remove('pulse');
       stopConfetti();
       lit = 0;
       notify('');
@@ -547,7 +626,7 @@
       let timer;
       try {
         await Promise.race([
-          Promise.allSettled(['Plus Jakarta Sans', 'Vazirmatn'].map(font => document.fonts.load(`700 32px "${font}"`, text))),
+          Promise.allSettled(['Plus Jakarta Sans', 'Vazirmatn', 'JetBrains Mono'].map(font => document.fonts.load(`700 32px "${font}"`, text))),
           new Promise(resolve => { timer = setTimeout(resolve, 1200); })
         ]);
       } finally { clearTimeout(timer); }
@@ -558,13 +637,45 @@
       const rtl = language === 'ckb';
       const font = rtl ? '"Vazirmatn", "Plus Jakarta Sans", sans-serif' : '"Plus Jakarta Sans", "Vazirmatn", sans-serif';
       const background = ctx.createLinearGradient(0, 0, 1200, 630);
-      background.addColorStop(0, '#1d2938');
+      background.addColorStop(0, '#16202c');
       background.addColorStop(1, '#0b0f14');
       ctx.fillStyle = background;
       ctx.fillRect(0, 0, 1200, 630);
-      ctx.strokeStyle = '#465467';
+      // Aurora glows in flag colours.
+      const flagX = rtl ? 719 : 76;
+      for (const [x, y, r, color] of [[rtl ? 1100 : 100, 60, 420, '#ED202430'], [rtl ? 100 : 1100, 590, 460, '#278E4330'], [flagX + 202.5, 315, 300, '#FEBD1129']]) {
+        const glow = ctx.createRadialGradient(x, y, 0, x, y, r);
+        glow.addColorStop(0, color);
+        glow.addColorStop(1, '#0B0F1400');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, 1200, 630);
+      }
+      // HUD grid.
+      ctx.strokeStyle = '#FFFFFF0B';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let x = 40.5; x < 1200; x += 40) { ctx.moveTo(x, 0); ctx.lineTo(x, 630); }
+      for (let y = 35.5; y < 630; y += 40) { ctx.moveTo(0, y); ctx.lineTo(1200, y); }
+      ctx.stroke();
+      // Gradient frame plus gold corner brackets.
+      const edge = ctx.createLinearGradient(0, 0, 1200, 630);
+      edge.addColorStop(0, '#FEBD1199');
+      edge.addColorStop(.35, '#ED202455');
+      edge.addColorStop(.6, '#FFFFFF22');
+      edge.addColorStop(1, '#278E4377');
+      ctx.strokeStyle = edge;
       ctx.strokeRect(26.5, 26.5, 1147, 577);
-      drawFlag(ctx, rtl ? 716 : 76, 168, 408);
+      ctx.strokeStyle = colors[3];
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (const [x, y, dx, dy] of [[18, 18, 1, 1], [1182, 18, -1, 1], [18, 612, 1, -1], [1182, 612, -1, -1]]) {
+        ctx.moveTo(x + 30 * dx, y);
+        ctx.lineTo(x, y);
+        ctx.lineTo(x, y + 30 * dy);
+      }
+      ctx.stroke();
+      ctx.lineWidth = 1;
+      drawFlag(ctx, flagX, 180, 405);
       const left = rtl ? 76 : 540;
       const maxWidth = 584;
       ctx.direction = rtl ? 'rtl' : 'ltr';
@@ -600,7 +711,7 @@
       ctx.direction = 'ltr';
       ctx.textAlign = 'center';
       ctx.fillStyle = '#b7c3d0';
-      ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+      ctx.font = '700 18px "JetBrains Mono", "Plus Jakarta Sans", monospace';
       ctx.fillText('Kurdistan Flag Day • December 17', 600, 561);
     }
 
@@ -644,6 +755,8 @@
         button.textContent = copy[lang].download;
       }
     });
+
+    document.addEventListener('visibilitychange', () => document.documentElement.classList.toggle('paused', document.hidden));
 
     renderLanguage();
   </script>
