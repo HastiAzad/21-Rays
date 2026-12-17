@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0F14">
+  <meta property="og:title" content="21 Rays — Kurdistan Flag Day Card">
+  <meta property="og:description" content="Light the 21 rays, then share a personalized card for Kurdistan Flag Day, December 17.">
+  <meta property="og:type" content="website">
+  <!-- Add og:url and og:image when a public URL and preview image are available. -->
+  <title>21 Rays — Kurdistan Flag Day Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#0b0f14;--card:#151d27;--line:#344252;--ink:#f6f4ef;--muted:#b7c3d0;--gold:#febd11;--font:'Plus Jakarta Sans','Vazirmatn',system-ui,sans-serif}
+    :root[dir=rtl]{--font:'Vazirmatn','Plus Jakarta Sans',system-ui,sans-serif}
+    *,*::before,*::after{box-sizing:border-box}
+    [hidden]{display:none!important}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 48% 0%,#222535 0%,transparent 37rem),var(--bg);color:var(--ink);font:500 1rem/1.6 var(--font)}
+    button,input,textarea{font:inherit}
+    button{min-height:44px;cursor:pointer;color:inherit}
+    :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+    .shell{width:min(100% - 2rem,68rem);margin-inline:auto}
+    header{display:flex;justify-content:flex-end;direction:ltr;padding-block:1.15rem}
+    .languages{display:flex;gap:.2rem;padding:.2rem;border:1px solid var(--line);border-radius:999px;background:#101720}
+    .languages button{min-width:5rem;padding:.25rem .65rem;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:.83rem;font-weight:800}
+    .languages [lang=ckb]{font-family:'Vazirmatn',system-ui,sans-serif}
+    .languages [aria-pressed=true]{background:var(--gold);color:#1b1405}
+    main{padding-block:.5rem 3rem}
+    .hero{text-align:center;margin-block:0 1.6rem}
+    .kicker{margin:0;color:var(--gold);font-size:.8rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    h1,h2,p{margin:0}
+    h1{margin-block:.22rem .4rem;font-size:clamp(2.45rem,8vw,4.8rem);font-weight:800;line-height:1.12;letter-spacing:-.055em;text-wrap:balance}
+    [dir=rtl] .kicker,[dir=rtl] h1{letter-spacing:normal}
+    .hero h2{font-size:clamp(1rem,3vw,1.4rem)}
+    .hero .muted{margin-block-start:.4rem}
+    .muted{color:var(--muted)}
+    .layout{display:grid;gap:1rem;align-items:start}
+    .panel{min-width:0;padding:clamp(1rem,3vw,1.55rem);border:1px solid var(--line);border-radius:1.25rem;background:linear-gradient(140deg,#1c2633e8,#121923f5);box-shadow:0 20px 48px #0005}
+    .panel h2{font-size:1.3rem;line-height:1.4}
+    .flag-header,.field-header,.progress-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.35rem .7rem}
+    .date{color:var(--gold);font-size:.83rem;font-weight:800}
+    .flag-frame{position:relative;width:min(100%,28rem);margin:1.15rem auto;isolation:isolate}
+    #flag{display:block;width:100%;height:auto;border-radius:.75rem;box-shadow:0 10px 24px #0006;touch-action:pinch-zoom;user-select:none}
+    #flag [role=button]{fill-opacity:.35;cursor:pointer;pointer-events:visibleFill;transition:fill-opacity .16s ease}
+    #flag [aria-pressed=true]{fill-opacity:1;filter:drop-shadow(0 0 2px #febd11a0)}
+    #flag [role=button]:focus-visible{outline:none;stroke:#0b0f14;stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+    #flag.pulse{animation:pulse .85s ease-out}
+    @keyframes pulse{46%{box-shadow:0 0 38px #febd1188}}
+    #confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+    .hint,.count{font-size:.83rem}
+    #progress-text{color:var(--gold);font-weight:800}
+    progress{display:block;width:100%;height:.45rem;margin-block:.65rem .8rem;appearance:none;border:0;border-radius:1rem;overflow:hidden;background:#354050;color:var(--gold)}
+    progress::-webkit-progress-bar{background:#354050}
+    progress::-webkit-progress-value{background:var(--gold)}
+    progress::-moz-progress-bar{background:var(--gold)}
+    .button{padding:.55rem .85rem;border:1px solid #4b5b70;border-radius:.65rem;background:#202c3a;font-weight:800;font-size:.85rem;transition:background .16s ease,border-color .16s ease}
+    .button:hover{background:#2a394c;border-color:#71829a}
+    .button.primary{background:var(--gold);border-color:var(--gold);color:#201603}
+    .button.primary:hover{background:#ffd052}
+    .button:disabled,.button[aria-disabled=true]{opacity:.64;cursor:default}
+    .gap{display:grid;gap:.9rem}
+    label,.field-title{display:block;font-weight:800;font-size:.9rem}
+    input,textarea{display:block;width:100%;padding:.65rem .75rem;border:1px solid #536176;border-radius:.6rem;background:#0e151f;color:var(--ink);margin-block-start:.3rem}
+    input::placeholder,textarea::placeholder{color:#9caab9}
+    textarea{min-height:5.4rem;resize:vertical}
+    .presets,.actions{display:flex;flex-wrap:wrap;gap:.5rem}
+    .presets{margin-block-start:.4rem}
+    .presets button{max-width:100%;text-align:start;overflow-wrap:anywhere;font-size:.79rem}
+    #greeting{border-inline-start:2px solid var(--gold);padding-inline-start:.8rem;min-width:0}
+    #greeting p{white-space:pre-wrap;overflow-wrap:anywhere}
+    #viewer-message{font-size:1.2rem;font-weight:700}
+    #toast:not(:empty){margin-block-start:.8rem;padding:.65rem .8rem;border:1px solid var(--line);border-radius:.6rem;background:#0e151f;color:var(--ink);font-size:.86rem}
+    #toast:empty{margin:0}
+    @media(min-width:53rem){.layout{grid-template-columns:1.06fr 1fr}.hero{margin-block-end:2rem}header{padding-block:1.35rem}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="shell">
+    <div class="languages" role="group" data-label="language">
+      <button type="button" lang="ckb" dir="rtl" data-lang="ckb" aria-pressed="false">کوردی</button>
+      <button type="button" lang="en" data-lang="en" aria-pressed="true">English</button>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="hero">
+      <p class="kicker" data-copy="occasion"></p>
+      <h1 data-copy="title"></h1>
+      <h2 data-copy="subtitle"></h2>
+      <p class="muted" data-copy="intro"></p>
+    </div>
+    <div class="layout">
+      <section class="panel" aria-labelledby="flag-heading">
+        <div class="flag-header"><h2 id="flag-heading" data-copy="flagHeading"></h2><span class="date" data-copy="date"></span></div>
+        <p class="muted hint" id="flag-help" data-copy="flagHelp"></p>
+        <div class="flag-frame">
+          <svg id="flag" viewBox="0 0 300 200" width="300" height="200" role="group" aria-labelledby="flag-heading" aria-describedby="flag-help" xmlns="http://www.w3.org/2000/svg"></svg>
+          <canvas id="confetti" aria-hidden="true" hidden></canvas>
+        </div>
+        <div class="progress-row">
+          <span id="progress-text" role="status" aria-atomic="true"></span>
+          <div class="actions">
+            <button id="light-next" class="button" type="button" data-copy="lightNext" aria-disabled="false"></button>
+            <button id="light-all" class="button" type="button" data-copy="lightAll" aria-disabled="false"></button>
+          </div>
+        </div>
+        <progress id="progress" value="0" max="21" aria-labelledby="progress-text"></progress>
+      </section>
+      <section class="panel" aria-labelledby="card-heading">
+        <div class="gap">
+          <h2 id="card-heading"></h2>
+          <form id="creator" class="gap">
+            <div><label for="name" data-copy="nameLabel"></label><input id="name" dir="auto" autocomplete="name" data-placeholder="namePlaceholder"></div>
+            <div>
+              <div class="field-header"><label for="message" data-copy="messageLabel"></label><span class="muted count" id="count"></span></div>
+              <textarea id="message" dir="auto" rows="2" aria-describedby="count" data-placeholder="messagePlaceholder"></textarea>
+            </div>
+            <div><p class="field-title" id="preset-heading" data-copy="presetsLabel"></p><div class="presets" id="presets" role="group" aria-labelledby="preset-heading"></div></div>
+          </form>
+          <div id="greeting" class="gap" hidden>
+            <p id="viewer-message" dir="auto"></p>
+            <p id="viewer-sender" class="muted"><span data-copy="from"></span> <bdi id="viewer-name"></bdi></p>
+          </div>
+          <div class="actions">
+            <button id="copy" class="button primary" type="button" data-copy="copy"></button>
+            <button id="create" class="button primary" type="button" data-copy="create" hidden></button>
+            <button id="download" class="button" type="button" data-copy="download"></button>
+          </div>
+          <div id="manual" hidden><label for="manual-url" data-copy="manual"></label><input id="manual-url" dir="ltr" readonly></div>
+        </div>
+        <p id="toast" role="status" aria-atomic="true"></p>
+      </section>
+    </div>
+  </main>
+  <script>
+    'use strict';
+
+    const copy = {
+      en: {
+        pageTitle: '21 Rays — Kurdistan Flag Day Card', language: 'Language', occasion: 'December 17 · Kurdistan Flag Day',
+        title: '21 Rays', subtitle: 'Kurdistan Flag Day Card', intro: 'Light the sun. Share a little gold.',
+        flagHeading: 'Light the sun', date: 'December 17', flagHelp: 'Hover, tap, or drag across the rays. With a keyboard, use Tab, then Enter or Space.',
+        lightNext: 'Light Next Ray', lightAll: 'Light All 21 Rays', rays: n => `${n} / 21 Rays Lit`, ray: n => `Ray ${n} of 21`,
+        creator: 'Make it yours', viewer: 'A card for you', nameLabel: 'Your Name', namePlaceholder: 'Hardi',
+        messageLabel: 'Short Flag Day Message', messagePlaceholder: 'Write a wish for Flag Day…', count: n => `${n} / 120 characters`,
+        presetsLabel: 'Quick messages', presets: ['Happy Kurdistan Flag Day! ☀️', 'May our flag always fly high.', 'Twenty-one rays, one shared hope.'],
+        from: 'From', empty: 'Happy Kurdistan Flag Day!', copy: 'Copy Share Link', copied: 'Link Copied!',
+        copiedEarlier: 'Copied the earlier card link. Copy again to share the current card.',
+        manual: 'Share link', manualNotice: 'Automatic copying failed. Copy the selected link manually.',
+        copyRetry: 'Copy failed while the card changed. Copy again to share the current card.',
+        create: 'Create Your Own Card', download: 'Download Card (PNG)', exporting: 'Preparing PNG…',
+        exportError: 'Could not create the PNG. Please try again.', resetError: 'Could not reset the address. Please reload and try again.'
+      },
+      ckb: {
+        pageTitle: '٢١ تیشک — کارتی ڕۆژی ئاڵای کوردستان', language: 'زمان', occasion: '١٧ی کانوونی یەکەم · ڕۆژی ئاڵای کوردستان',
+        title: '٢١ تیشک', subtitle: 'کارتی ڕۆژی ئاڵای کوردستان', intro: 'خۆرەکە ڕووناک بکەوە و تیشکێک ببەخشە.',
+        flagHeading: 'خۆرەکە ڕووناک بکەوە', date: '١٧ی کانوونی یەکەم', flagHelp: 'نیشاندەر یان پەنجە بەسەر تیشکەکاندا بگێڕە، یان لێیان بدە. لە تەختەکلیلدا Tab و پاشان Enter یان Space بەکاربهێنە.',
+        lightNext: 'تیشکی دواتر ڕووناک بکەوە', lightAll: 'هەموو ٢١ تیشکەکە ڕووناک بکەوە', rays: n => `${digits(n)} لە ٢١ تیشک ڕووناکە`, ray: n => `تیشکی ${digits(n)} لە ٢١`,
+        creator: 'کارتەکەت دروست بکە', viewer: 'کارتێک بۆ تۆ', nameLabel: 'ناوت', namePlaceholder: 'هەردی',
+        messageLabel: 'پەیامێکی کورتی ڕۆژی ئاڵا', messagePlaceholder: 'ئاواتێک بۆ ڕۆژی ئاڵا بنووسە…', count: n => `${digits(n)} لە ١٢٠ پیت`,
+        presetsLabel: 'پەیامە ئامادەکان', presets: ['ڕۆژی ئاڵای کوردستان پیرۆز بێت!', 'با ئاڵاکەمان هەمیشە بەرز بێت.', 'بیست و یەک تیشک، یەک هیوای هاوبەش.'],
+        from: 'لە لایەن', empty: 'ڕۆژی ئاڵای کوردستان پیرۆز بێت!', copy: 'بەستەری هاوبەشکردن کۆپی بکە', copied: 'بەستەرەکە کۆپی کرا!',
+        copiedEarlier: 'بەستەری وەشانی پێشووی کارت کۆپی کرا. بۆ هاوبەشکردنی وەشانی ئێستا، دووبارە کۆپی بکە.',
+        manual: 'بەستەری هاوبەشکردن', manualNotice: 'کۆپیکردنی خۆکار سەرکەوتوو نەبوو. بەستەرە هەڵبژێردراوەکە بە دەستی کۆپی بکە.',
+        copyRetry: 'کۆپیکردن سەرکەوتوو نەبوو و کارت گۆڕا. بۆ هاوبەشکردنی وەشانی ئێستا، دووبارە کۆپی بکە.',
+        create: 'کارتی خۆت دروست بکە', download: 'کارتەکە دابەزێنە (PNG)', exporting: 'PNG ئامادە دەکرێت…',
+        exportError: 'دروستکردنی PNG سەرکەوتوو نەبوو. تکایە دووبارە هەوڵ بدەوە.', resetError: 'نەتوانرا ناونیشانەکە بگۆڕدرێت. تکایە پەڕەکە نوێ بکەوە و دووبارە هەوڵ بدەوە.'
+      }
+    };
+    const digits = number => String(number).replace(/\d/g, digit => '٠١٢٣٤٥٦٧٨٩'[digit]);
+    const $ = id => document.getElementById(id);
+    const nameInput = $('name');
+    const message = $('message');
+    const flag = $('flag');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const initialParams = new URL(location.href).searchParams;
+    let lang = initialParams.get('lang') === 'ckb' ? 'ckb' : 'en';
+    let viewer = initialParams.has('from') || initialParams.has('msg');
+    let received = { name: limit(initialParams.get('from') ?? '', 60), msg: limit(initialParams.get('msg') ?? '', 120) };
+    let status = '';
+    let toastTimer = 0;
+    let copying = false;
+    let exporting = false;
+    let lit = 0;
+    let confettiFrame = 0;
+    const composing = new Set();
+    const languageButtons = document.querySelectorAll('[data-lang]');
+    const fixedCopy = document.querySelectorAll('[data-copy]');
+    const namespace = 'http://www.w3.org/2000/svg';
+
+    function limit(value, maximum) {
+      let result = '';
+      let count = 0;
+      for (const point of value) {
+        if (count++ === maximum) break;
+        result += point;
+      }
+      return result;
+    }
+
+    const geometry = (() => {
+      const width = 300, height = 200, radius = height / 8, tip = height / 4, count = 21;
+      const colors = ['#ED2024', '#FFFFFF', '#278E43', '#FEBD11'];
+      const point = (angle, distance) => [width / 2 + Math.cos(angle) * distance, height / 2 + Math.sin(angle) * distance];
+      const triangles = Array.from({ length: count }, (_, index) => {
+        const angle = -Math.PI / 2 + index * 2 * Math.PI / count;
+        return [point(angle - Math.PI / count, radius), point(angle, tip), point(angle + Math.PI / count, radius)];
+      });
+      return { width, height, radius, colors, triangles };
+    })();
+
+    function svgElement(tag, attributes) {
+      const element = document.createElementNS(namespace, tag);
+      for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+      flag.append(element);
+      return element;
+    }
+
+    const { width, height, colors, triangles, radius } = geometry;
+    const bandHeight = height / 3;
+    colors.slice(0, 3).forEach((fill, index) => svgElement('rect', { x: 0, y: index * bandHeight, width, height: bandHeight, fill }));
+    const rays = triangles.map(points => svgElement('polygon', {
+      points: points.map(point => point.join(',')).join(' '), fill: colors[3], role: 'button', tabindex: '0', 'aria-pressed': 'false'
+    }));
+    // The disc covers the bases; hit testing stays on the ray polygons.
+    svgElement('circle', { cx: width / 2, cy: height / 2, r: radius, fill: colors[3], 'pointer-events': 'none' });
+
+    function renderProgress() {
+      $('progress-text').textContent = copy[lang].rays(lit);
+      $('progress').value = lit;
+      for (const id of ['light-next', 'light-all']) $(id).setAttribute('aria-disabled', String(lit === rays.length));
+    }
+
+    function renderCount() {
+      $('count').textContent = copy[lang].count(Array.from(message.value).length);
+    }
+
+    function renderStatus() {
+      $('toast').textContent = status ? copy[lang][status] : '';
+    }
+
+    function notify(key) {
+      clearTimeout(toastTimer);
+      status = key;
+      renderStatus();
+      if (key === 'copied' || key === 'copiedEarlier') toastTimer = setTimeout(() => notify(''), 3300);
+    }
+
+    const presets = copy.en.presets.map((_, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'button';
+      button.addEventListener('click', () => {
+        if (composing.has(message)) return;
+        message.value = copy[lang].presets[index];
+        authoredChange();
+        renderCount();
+        message.focus();
+      });
+      $('presets').append(button);
+      return button;
+    });
+
+    function renderLanguage() {
+      const text = copy[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ckb' ? 'rtl' : 'ltr';
+      document.title = text.pageTitle;
+      for (const node of fixedCopy) node.textContent = text[node.dataset.copy];
+      document.querySelector('.languages').setAttribute('aria-label', text.language);
+      for (const button of languageButtons) button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
+      for (const input of [nameInput, message]) input.placeholder = text[input.dataset.placeholder];
+      presets.forEach((button, index) => { button.textContent = text.presets[index]; });
+      rays.forEach((ray, index) => ray.setAttribute('aria-label', text.ray(index + 1)));
+      $('download').textContent = exporting ? text.exporting : text.download;
+      if (!$('manual').hidden) $('manual-url').value = shareURL();
+      renderMode();
+      renderProgress();
+      renderCount();
+      renderStatus();
+    }
+
+    function renderMode() {
+      const text = copy[lang];
+      $('creator').hidden = viewer;
+      $('copy').hidden = viewer;
+      $('create').hidden = !viewer;
+      $('greeting').hidden = !viewer;
+      $('card-heading').textContent = viewer ? text.viewer : text.creator;
+      $('viewer-message').textContent = received.msg.trim() || text.empty;
+      $('viewer-name').textContent = received.name.trim();
+      $('viewer-sender').hidden = !received.name.trim();
+    }
+
+    function light(targets) {
+      if (lit === rays.length) return;
+      let changed = false;
+      for (const ray of targets) {
+        if (ray.getAttribute('aria-pressed') === 'true') continue;
+        ray.setAttribute('aria-pressed', 'true');
+        lit++;
+        changed = true;
+      }
+      if (!changed) return;
+      renderProgress();
+      if (lit === rays.length && !reduced.matches) {
+        flag.classList.add('pulse');
+        celebrate();
+      }
+    }
+
+    function lightAt(target) {
+      if (rays.includes(target)) light([target]);
+    }
+
+    let drag = null;
+    flag.addEventListener('pointerover', event => {
+      if (event.pointerType !== 'touch') lightAt(event.target);
+    });
+    flag.addEventListener('pointerdown', event => {
+      if (!event.isPrimary) { drag = null; return; }
+      if (event.button !== 0) return;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      lightAt(event.target);
+    });
+    flag.addEventListener('pointermove', event => {
+      if (drag?.id !== event.pointerId) return;
+      const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+      // Cap hit tests per event; fast drags can cross rays between pointer samples.
+      const steps = Math.min(16, Math.max(1, Math.ceil(Math.hypot(dx, dy) / 3)));
+      const targets = new Set();
+      for (let i = 1; i <= steps; i++) {
+        const target = document.elementFromPoint(drag.x + dx * i / steps, drag.y + dy * i / steps);
+        if (rays.includes(target)) targets.add(target);
+      }
+      drag.x = event.clientX;
+      drag.y = event.clientY;
+      if (targets.size) light(targets);
+    });
+    for (const type of ['pointerup', 'pointercancel', 'pointerleave', 'lostpointercapture']) {
+      flag.addEventListener(type, event => { if (drag?.id === event.pointerId) drag = null; });
+    }
+    flag.addEventListener('click', event => lightAt(event.target));
+    flag.addEventListener('keydown', event => {
+      if (!rays.includes(event.target) || !['Enter', ' '].includes(event.key)) return;
+      event.preventDefault();
+      light([event.target]);
+    });
+    $('light-next').addEventListener('click', () => lightAt(rays.find(ray => ray.getAttribute('aria-pressed') === 'false')));
+    $('light-all').addEventListener('click', () => light(rays));
+
+    function stopConfetti() {
+      cancelAnimationFrame(confettiFrame);
+      confettiFrame = 0;
+      $('confetti').hidden = true;
+    }
+
+    function celebrate() {
+      const canvas = $('confetti');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const bounds = flag.getBoundingClientRect();
+      const scale = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.round(bounds.width * scale));
+      canvas.height = Math.max(1, Math.round(bounds.height * scale));
+      ctx.scale(scale, scale);
+      const particles = Array.from({ length: 52 }, (_, index) => ({
+        x: (Math.random() - .5) * bounds.width * .95,
+        y: -35 - Math.random() * bounds.height * .67,
+        spin: (Math.random() - .5) * 10,
+        color: colors[index % colors.length]
+      }));
+      const start = performance.now();
+      function frame(now) {
+        const time = Math.max(0, (now - start) / 950);
+        if (time >= 1 || reduced.matches) return stopConfetti();
+        ctx.clearRect(0, 0, bounds.width, bounds.height);
+        ctx.globalAlpha = .78 * (1 - time);
+        for (const particle of particles) {
+          ctx.save();
+          ctx.translate(bounds.width / 2 + particle.x * time, bounds.height / 2 + particle.y * time + bounds.height * .9 * time * time);
+          ctx.rotate(particle.spin * time);
+          ctx.fillStyle = particle.color;
+          ctx.fillRect(-2, -2, 4, 6);
+          ctx.restore();
+        }
+        confettiFrame = requestAnimationFrame(frame);
+      }
+      canvas.hidden = false;
+      confettiFrame = requestAnimationFrame(frame);
+    }
+
+    function authoredChange() {
+      $('manual').hidden = true;
+      if (status === 'copied' || status === 'manualNotice') notify('');
+    }
+
+    for (const [input, maximum] of [[nameInput, 60], [message, 120]]) {
+      const clamp = () => {
+        const value = limit(input.value, maximum);
+        if (input.value !== value) {
+          const start = input.selectionStart;
+          const end = input.selectionEnd;
+          input.value = value;
+          input.setSelectionRange(start, end);
+        }
+        authoredChange();
+        if (input === message) renderCount();
+      };
+      input.addEventListener('compositionstart', () => composing.add(input));
+      input.addEventListener('compositionend', () => { composing.delete(input); clamp(); });
+      input.addEventListener('input', event => { if (!event.isComposing && !composing.has(input)) clamp(); });
+    }
+    $('creator').addEventListener('submit', event => event.preventDefault());
+
+    function cardData() {
+      return viewer ? received : { name: limit(nameInput.value, 60), msg: limit(message.value, 120) };
+    }
+
+    function shareURL() {
+      const url = new URL(location.href);
+      const { name, msg } = cardData();
+      url.searchParams.set('from', name.trim());
+      url.searchParams.set('msg', msg.trim());
+      url.searchParams.set('lang', lang);
+      return url.href;
+    }
+
+    $('copy').addEventListener('click', async () => {
+      if (copying || composing.size) return;
+      copying = true;
+      const button = $('copy');
+      const input = $('manual-url');
+      const link = shareURL();
+      let copied = false;
+      button.setAttribute('aria-busy', 'true');
+      notify('');
+      try {
+        if (navigator.clipboard?.writeText) {
+          try {
+            await navigator.clipboard.writeText(link);
+            copied = true;
+          } catch {
+            // Clipboard permission can be denied even in a secure context.
+          }
+        }
+        if (link !== shareURL()) return;
+        if (!copied) {
+          $('manual').hidden = false;
+          input.value = link;
+          input.focus();
+          input.select();
+          try { copied = document.execCommand('copy'); } catch { copied = false; }
+          if (copied) button.focus();
+        }
+        $('manual').hidden = copied;
+        notify(copied ? 'copied' : 'manualNotice');
+      } finally {
+        button.removeAttribute('aria-busy');
+        copying = false;
+      }
+    });
+
+    $('create').addEventListener('click', () => {
+      const url = new URL(location.href);
+      url.searchParams.delete('from');
+      url.searchParams.delete('msg');
+      url.searchParams.set('lang', lang);
+      try { history.replaceState(history.state, '', url); }
+      catch { notify('resetError'); return; }
+      viewer = false;
+      received = { name: '', msg: '' };
+      $('creator').reset();
+      rays.forEach(ray => ray.setAttribute('aria-pressed', 'false'));
+      flag.classList.remove('pulse');
+      stopConfetti();
+      lit = 0;
+      notify('');
+      renderMode();
+      renderProgress();
+      renderCount();
+      nameInput.focus();
+    });
+
+    for (const button of languageButtons) button.addEventListener('click', () => {
+      lang = button.dataset.lang;
+      renderLanguage();
+    });
+
+    function drawFlag(ctx, x, y, w) {
+      const scale = w / width;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      colors.slice(0, 3).forEach((color, index) => {
+        ctx.fillStyle = color;
+        // Round each shared boundary once to avoid Canvas antialiasing seams.
+        const top = Math.round(index * bandHeight * scale) / scale;
+        ctx.fillRect(0, top, width, Math.round((index + 1) * bandHeight * scale) / scale - top);
+      });
+      ctx.fillStyle = colors[3];
+      ctx.beginPath();
+      ctx.moveTo(width / 2 + radius, height / 2);
+      ctx.arc(width / 2, height / 2, radius, 0, 2 * Math.PI);
+      ctx.closePath();
+      for (const [left, tip, right] of triangles) {
+        ctx.moveTo(...left);
+        ctx.lineTo(...tip);
+        ctx.lineTo(...right);
+        ctx.closePath();
+      }
+      ctx.shadowColor = '#FEBD1170';
+      ctx.shadowBlur = 17;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function textDirection(text, fallback) {
+      const letter = text.match(/\p{Letter}/u)?.[0];
+      if (!letter) return fallback;
+      return /[\p{Script=Arabic}\p{Script=Hebrew}]/u.test(letter) ? 'rtl' : 'ltr';
+    }
+
+    function wrapped(ctx, text, maxWidth, language) {
+      const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter(language, { granularity: 'grapheme' }) : null;
+      const lines = [];
+      let line = '';
+      for (const word of text.trim().split(/\s+/u)) {
+        const next = line ? `${line} ${word}` : word;
+        if (ctx.measureText(next).width <= maxWidth) { line = next; continue; }
+        if (line) lines.push(line);
+        line = '';
+        const parts = segmenter ? Array.from(segmenter.segment(word), part => part.segment) : Array.from(word);
+        for (const part of parts) {
+          if (line && ctx.measureText(line + part).width > maxWidth) { lines.push(line); line = ''; }
+          line += part;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    async function waitForFonts(text) {
+      if (!document.fonts) return;
+      let timer;
+      try {
+        await Promise.race([
+          Promise.allSettled(['Plus Jakarta Sans', 'Vazirmatn'].map(font => document.fonts.load(`700 32px "${font}"`, text))),
+          new Promise(resolve => { timer = setTimeout(resolve, 1200); })
+        ]);
+      } finally { clearTimeout(timer); }
+    }
+
+    function paintCard(ctx, card, language) {
+      const text = copy[language];
+      const rtl = language === 'ckb';
+      const font = rtl ? '"Vazirmatn", "Plus Jakarta Sans", sans-serif' : '"Plus Jakarta Sans", "Vazirmatn", sans-serif';
+      const background = ctx.createLinearGradient(0, 0, 1200, 630);
+      background.addColorStop(0, '#1d2938');
+      background.addColorStop(1, '#0b0f14');
+      ctx.fillStyle = background;
+      ctx.fillRect(0, 0, 1200, 630);
+      ctx.strokeStyle = '#465467';
+      ctx.strokeRect(26.5, 26.5, 1147, 577);
+      drawFlag(ctx, rtl ? 716 : 76, 168, 408);
+      const left = rtl ? 76 : 540;
+      const maxWidth = 584;
+      ctx.direction = rtl ? 'rtl' : 'ltr';
+      ctx.textAlign = 'start';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = colors[3];
+      ctx.font = `700 23px ${font}`;
+      ctx.fillText(text.occasion, rtl ? left + maxWidth : left, 125, maxWidth);
+      const blocks = [card.msg.trim() || text.empty, card.name.trim()];
+      let groups;
+      for (let size = 47; size >= 17; size -= 2) {
+        groups = blocks.map((value, index) => {
+          const fontSize = index ? Math.round(size * .62) : size;
+          const spec = `700 ${fontSize}px ${font}`;
+          const direction = textDirection(value, rtl ? 'rtl' : 'ltr');
+          ctx.direction = direction;
+          ctx.font = spec;
+          return { lines: wrapped(ctx, value, maxWidth, language), spec, direction, step: Math.ceil(fontSize * 1.4) };
+        });
+        if (groups.reduce((sum, group) => sum + group.lines.length * group.step, 0) <= 334) break;
+      }
+      let y = 174;
+      groups.forEach((group, index) => {
+        ctx.direction = group.direction;
+        ctx.font = group.spec;
+        ctx.fillStyle = index ? '#b7c3d0' : '#f6f4ef';
+        for (const line of group.lines) {
+          ctx.fillText(line, group.direction === 'rtl' ? left + maxWidth : left, y + group.step / 2, maxWidth);
+          y += group.step;
+        }
+        y += 16;
+      });
+      ctx.direction = 'ltr';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#b7c3d0';
+      ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Kurdistan Flag Day • December 17', 600, 561);
+    }
+
+    $('download').addEventListener('click', async () => {
+      if (exporting || composing.size) return;
+      exporting = true;
+      const button = $('download');
+      button.setAttribute('aria-disabled', 'true');
+      button.setAttribute('aria-busy', 'true');
+      button.textContent = copy[lang].exporting;
+      notify('');
+      try {
+        const language = lang;
+        const card = cardData();
+        const canvas = document.createElement('canvas');
+        canvas.width = 1200;
+        canvas.height = 630;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('Canvas unavailable');
+        await waitForFonts(`${card.name} ${card.msg} ${copy[language].occasion} ${copy[language].empty} Kurdistan Flag Day`);
+        paintCard(ctx, card, language);
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        if (!blob) throw new Error('PNG unavailable');
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement('a');
+        try {
+          anchor.href = url;
+          anchor.download = '21-rays-kurdistan-flag-day.png';
+          document.body.append(anchor);
+          anchor.click();
+        } finally {
+          anchor.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+      } catch {
+        notify('exportError');
+      } finally {
+        exporting = false;
+        button.removeAttribute('aria-disabled');
+        button.removeAttribute('aria-busy');
+        button.textContent = copy[lang].download;
+      }
+    });
+
+    renderLanguage();
+  </script>
+</body>
+</html>
